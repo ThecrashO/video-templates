@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talking-head reel style</title>
+<meta name="claude:search" content="A style guide for a short vertical talking-head video with full-frame footage, lime-highlighted captions and pop-in graphic cards. It covers layout and safe zones, colours, captions, motion graphics, pacing, background music and a sound-effects cue sheet on a timeline, plus a downloadable asset pack made with Higgsfield: stand-in presenter photos, cutaway backgrounds, transparent 3D lime stickers, flat illustrations, sound effects and two music beds. Dark charcoal page with lime accents, like an editor's breakdown sheet or storyboard reference.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Noto+Sans+Myanmar:wght@600;700&family=Poppins:wght@500;600;700&display=swap">
+<style>
+/* VOICE everyday creator reference, an editor's breakdown sheet
+   IDEA the reel's own world: charcoal ground, pill labels, lime highlight, one edit timeline
+   PICTURE a live 9:16 full-frame rebuild with graphics zone and app safe zones; then the 0–42 s edit map
+   COLOUR charcoal #121417 ground, lime #D2EA5E accent, Claude orange #DA8162 support, white ink
+   TYPE Poppins 600 display + Inter text, JetBrains Mono for timecodes
+   LAYOUT laptop: phone mock left, title and stats right; phone: title, mock, stats, then bands */
+:root{color-scheme:dark;--bg:#121417;--bg2:#1a1d21;--panel:#20242a;--line:#30353c;--ink:#f3f4f2;--mute:#a3a9b0;--lime:#d2ea5e;--orange:#da8162}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.lede{color:var(--mute);font-size:17px;margin-top:12px}
+.lime{color:var(--lime)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.scroll{overflow-x:auto}
+/* first screen */
+.first{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.stat{background:var(--panel);padding:16px}
+.stat b{display:block;font:600 clamp(26px,3vw,34px)/1.05 Poppins,sans-serif;color:var(--lime);white-space:nowrap}
+.stat span{color:var(--mute);font-size:14px}
+.formula{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.chip i{font-style:normal;color:var(--lime);margin-right:6px}
+/* phone mock: full-frame footage */
+.phone{position:relative;aspect-ratio:9/16;width:100%;max-width:340px;margin:0 auto;border-radius:28px;overflow:hidden;background:#2a2f35;box-shadow:0 0 0 1px #2b3036,0 30px 60px -30px #000}
+.phone>img.foot{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;left:0;right:0;bottom:0;height:48%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55))}
+.zone{position:absolute;border:1px dashed rgba(255,255,255,.55);border-radius:6px}
+.zone span{position:absolute;font:600 9px/1 Inter,sans-serif;color:#fff;background:rgba(0,0,0,.45);padding:3px 5px;border-radius:4px;white-space:nowrap}
+.ui{position:absolute;background:repeating-linear-gradient(135deg,rgba(0,0,0,.28) 0 6px,rgba(0,0,0,.12) 6px 12px)}
+.ui span{position:absolute;font:600 9px/1 Inter,sans-serif;color:rgba(255,255,255,.8);white-space:nowrap}
+.cap{position:absolute;left:6%;right:14%;top:66%;text-align:center;font:700 clamp(13px,4.4vw,16px)/1.45 "Noto Sans Myanmar",Poppins,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.ov{position:absolute;opacity:0;transform:scale(.6);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.ov.on{opacity:1;transform:scale(1)}
+.sal{left:9%;top:11%;width:46%;background:rgba(20,24,22,.82);border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:7px 8px;color:#fff;font:500 8px/1.2 Inter,sans-serif}
+.sal b{display:block;color:var(--lime);font:700 16px/1.1 Poppins,sans-serif;margin-top:2px}
+.sal i{display:block;height:3px;border-radius:2px;background:var(--lime);margin-top:5px}
+.sal img{position:absolute;right:-16px;top:-18px;width:46px;height:46px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.yes{left:52%;top:17%;background:var(--lime);color:#111;font:700 16px/1 Poppins,sans-serif;padding:8px 14px;border-radius:999px}
+.term{left:9%;top:10%;width:66%;background:#0e1110;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:7px;color:#e8e8e8;font:500 7.5px/1.6 "JetBrains Mono",monospace}
+.term em{font-style:normal;color:var(--orange)}
+.term s{text-decoration:none;color:var(--lime)}
+/* timeline */
+.tl{min-width:900px;margin-top:20px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;border-top:1px solid var(--line)}
+.row>b{font:500 13px/1.2 Inter,sans-serif;color:var(--mute);padding:8px 8px 8px 0}
+.track{position:relative;height:44px}
+.seg{position:absolute;top:8px;bottom:8px;border-radius:6px;font-size:12px;line-height:1.1;padding:4px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#111;font-weight:600}
+.mk{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;display:grid;place-items:center;font:600 11px/1 Inter,sans-serif;cursor:default}
+.mk.c{background:var(--ink);color:#111}
+.mk.s{background:var(--orange);color:#111}
+.mk.s.soft{background:transparent;color:var(--orange);box-shadow:inset 0 0 0 2px var(--orange)}
+.tick{position:absolute;top:12px;bottom:12px;width:2px;background:var(--mute);opacity:.7}
+.mus{position:absolute;bottom:6px;border-radius:3px 3px 0 0}
+.axis{position:relative;height:22px;margin-left:96px}
+.axis span{position:absolute;transform:translateX(-50%);font:500 12px/1 "JetBrains Mono",monospace;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;color:var(--mute);font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* tables + grids */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font:500 13px/1.3 Inter,sans-serif;color:var(--mute);padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.t{font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap;color:var(--lime)}
+td.n{white-space:nowrap}
+.conf{font-size:12px;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.clear{background:color-mix(in srgb,var(--lime) 22%,transparent);color:var(--lime)}
+.likely{background:color-mix(in srgb,var(--orange) 20%,transparent);color:var(--orange)}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.sw button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.sw button:focus-visible,.cp:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.sw span{display:block;height:64px}
+.sw div{padding:8px 10px;font-size:13px;line-height:1.35}
+.sw div b{display:block;font-family:"JetBrains Mono",monospace;font-weight:500}
+.cp{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:500 13px/1 Inter,sans-serif;padding:7px 10px;min-height:32px;cursor:pointer}
+.cp:hover{border-color:var(--lime)}
+.mix{display:grid;gap:10px;margin-top:12px}
+.mix div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;align-items:center;gap:10px;font-size:14px}
+.mix em{display:block;height:14px;border-radius:7px;background:var(--lime)}
+.mix span:last-child{color:var(--mute);text-align:right;white-space:nowrap}
+ol.steps{padding-left:1.3em;margin:0;display:grid;gap:10px;max-width:80ch}
+ol.steps li::marker{color:var(--lime);font-weight:600}
+.spec img{display:block;width:100%;min-width:760px;border-radius:10px;border:1px solid var(--line)}
+.note{color:var(--mute);font-size:14px}
+/* asset pack */
+a.cp{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.cp small{color:var(--mute);font-size:11.5px;font-weight:500}
+.cp.big{background:var(--lime);color:#111;border-color:var(--lime);font-weight:600;font-size:15px;padding:11px 16px;min-height:44px}
+.cp.big small{color:#3b4316}
+.cp.big:hover{filter:brightness(1.07)}
+.herodl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.packhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px}
+.packhead p{margin:0}
+.pk h3{margin:34px 0 4px}
+.pk h3+p{color:var(--mute);font-size:14px;margin-bottom:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.asset{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:9/16;background:#0c0c0e}
+.sq .thumb{aspect-ratio:1}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.stk .thumb{background:repeating-conic-gradient(#2c3137 0 25%,#23272d 0 50%) 0 0/18px 18px}
+.stk .thumb img{object-fit:contain;padding:9%}
+.asset figcaption{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.asset figcaption b{font:600 15px/1.25 Poppins,sans-serif}
+.asset figcaption>span{color:var(--mute);font-size:13px;line-height:1.4}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+.acts .cp{font-size:12.5px;padding:6px 9px;min-height:30px}
+.snds{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.snd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.snd b{display:block;font:600 15px/1.25 Poppins,sans-serif}
+.snd span{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.snd .cp{font-size:12.5px;padding:6px 9px;min-height:30px}
+.play{width:40px;height:40px;border-radius:50%;border:0;background:var(--lime);color:#111;font:600 14px/1 Inter,sans-serif;cursor:pointer;display:grid;place-items:center}
+.play.on{background:var(--orange)}
+.play:focus-visible,a.cp:focus-visible,.pr:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:820px){.first{grid-template-columns:minmax(0,1fr)}.first .phone{max-width:300px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+@media(prefers-reduced-motion:reduce){.ov{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap first">
+  <div class="phone" aria-label="Full-frame layout with graphics zone, caption zone and app safe zones">
+    <img class="foot" src="assets/pack/thumbs/presenter-daylight-9x16.jpg" alt="Presenter in a white shirt holding a wireless mic in a city plaza">
+    <div class="shade"></div>
+    <div class="ui" style="right:0;top:44%;width:11%;height:38%"><span style="right:4px;top:-12px">App buttons</span></div>
+    <div class="ui" style="left:0;right:0;bottom:0;height:18%"><span style="left:10px;bottom:8px">Name, caption, music bar</span></div>
+    <div class="zone" style="left:6%;right:14%;top:7%;height:17%"><span style="right:6px;top:6px">Graphics zone</span></div>
+    <div class="ov sal on" data-ov><img src="assets/pack/thumbs/sticker-cash.png" alt="">Monthly salary<b>100,000 Ks</b><i></i></div>
+    <div class="ov yes" data-ov>Yes ✓</div>
+    <div class="ov term" data-ov><em>✳</em> Claude Code<br>&gt; Edit my CapCut project<br><s>☑</s> Reading raw footage<br><s>☑</s> Storyboard</div>
+    <div class="cap">ကျွန်တော် <span class="lime">Video Editor</span><br>တစ်ယောက်ခေါ်လိုက်ပါပြီ</div>
+  </div>
+  <div>
+    <h1>Talking-head reel style</h1>
+    <p class="lede">The style of a 38-second vertical talking-head reel, adapted for edited footage only. The original showed the raw take in a small frame beside the edit. This version drops that and lets the edited footage fill the whole 1080 × 1920 screen, so you keep full quality. Everything else stays: lime keyword captions, pop-in graphic cards, a change every 1–2 seconds, and the same music and SFX plan.</p>
+    <div class="stats">
+      <div class="stat"><b>38 s</b><span>edit length in the original</span></div>
+      <div class="stat"><b>~1.8 s</b><span>between visual changes (~20 in all)</span></div>
+      <div class="stat"><b>~1.4 s</b><span>per caption beat (~28 in all)</span></div>
+      <div class="stat"><b>7 shots</b><span>3 spots, a new angle every ~5 s</span></div>
+      <div class="stat"><b>12.3 s</b><span>where the music's bass comes in</span></div>
+      <div class="stat"><b>13 SFX</b><span>cues, ending on the loudest hit</span></div>
+    </div>
+    <div class="formula" aria-label="Story formula">
+      <span class="chip"><i>1</i>Knock hook</span><span class="chip"><i>2</i>The claim</span><span class="chip"><i>3</i>Points + proof</span><span class="chip"><i>4</i>“Who / what?”</span><span class="chip"><i>5</i>Reveal</span><span class="chip"><i>6</i>Proof</span><span class="chip"><i>7</i>Follow CTA</span>
+    </div>
+    <div class="herodl">
+      <a class="cp dl big" href="assets/pack/zip/talking-head-asset-pack.zip" download="talking-head-asset-pack.zip" data-name="talking-head-asset-pack.zip" target="_blank" rel="noopener"><span class="l">Download the asset pack</span><small>ZIP · 12.5 MB</small></a>
+      <a class="cp" href="#pack">See what's inside ↓</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="timeline">
+<div class="wrap">
+  <h2>Something changes every 1–2 seconds, and the sound follows each change</h2>
+  <p class="note">The original's edit map. Hover a marker for its label; the numbers match the tables below. Scroll sideways on a phone.</p>
+  <div class="scroll"><div class="tl" id="tl"></div></div>
+  <div class="legend"><span><i style="background:var(--ink)"></i>Graphic, punch-in or cutaway</span><span><i style="background:var(--orange)"></i>SFX, clearly heard in the analysis</span><span><i style="box-shadow:inset 0 0 0 2px var(--orange)"></i>SFX, likely</span><span><i style="background:var(--mute);border-radius:1px;width:3px"></i>New caption</span></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+  <h2>The script is a mystery reveal: make a claim, stack proof, tease, then reveal</h2>
+  <p class="note">English is a rough gloss of the original's Burmese captions. Swap in your own topic and keep the beats and timing.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Time</th><th>Beat</th><th>What's said</th><th>On screen</th><th>Sound</th></tr></thead>
+    <tbody id="beats"></tbody>
+  </table></div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap two">
+  <div>
+    <h2>Full-frame footage, graphics above the head, captions clear of the app</h2>
+    <p>Frame yourself so your eyes sit about 40% down the screen. That leaves the top third free for graphics. Captions go in the lower middle, above the app's own text and to the left of its buttons. Because captions now sit on footage instead of a dark stage, add a soft dark gradient over the bottom half and a light shadow on the text.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Element</th><th>At 1080 × 1920</th><th>Style</th></tr></thead>
+      <tbody id="layout"></tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">Safe-zone sizes are approximate and change between TikTok, Reels and Shorts. Preview in the app before posting.</p>
+  </div>
+  <div>
+    <h2>Charcoal, white and one lime</h2>
+    <p>Colours sampled from the video. Lime marks the key phrase in each caption and every UI success state (ticks, “Yes”, “Follow”). Charcoal is the background for full-screen graphic cutaways. Orange appears only on the Claude mark. Click a swatch to copy its hex.</p>
+    <div class="sw" id="sw"></div>
+    <h3 style="margin-top:28px">Type</h3>
+    <p>Burmese captions use a heavy rounded Myanmar sans, close to <b>Noto Sans Myanmar Bold</b> or Pyidaungsu Bold. Latin words and UI pills look like a geometric sans such as <b>Poppins SemiBold</b>. The terminal uses a monospace like <b>JetBrains Mono</b>. Full-frame captions read best at about 56–64 px on two short centred lines, and each change fades up.</p>
+  </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+  <h2>Motion graphics are small dark glass cards that pop in with overshoot</h2>
+  <p>Each point in the script gets its own small UI object: a pay card, a calendar, a progress ring, a terminal. Each one scales up from about 60% with a slight bounce and lands on an SFX. When a beat needs the screen to itself (the clock, the sphere, the logo, the terminal), cut away to a full-screen graphic on the charcoal background while your voice keeps going, then cut back.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>#</th><th>Time</th><th>What appears</th><th>Type</th></tr></thead>
+    <tbody id="cards"></tbody>
+  </table></div>
+</div>
+</section>
+
+<section class="band alt" id="sound">
+<div class="wrap">
+  <h2>Sound: voice up front, a soft beat that drops its bass in at 12 s, and an SFX on every pop</h2>
+  <div class="two" style="margin-top:16px">
+    <div>
+      <h3>Background music</h3>
+      <p>A mid-tempo modern beat, roughly 90–105 BPM. It's a light, bass-free bed for the first 11 seconds. The bass comes in at <b>12.3 s</b>, as the “any style / motion graphics” section starts, and stays to the end. The beat runs in phrases of about 5 s with a short bass drop-out at the end of each one (around 14, 19, 24.5, 29.5 and 35 s). A riser leads into one big boom at <b>38.0 s</b> on the cut to black.</p>
+      <p>The first second has no music. The hook is the raw camera sound of three knocks on the lens, and the music starts with the whoosh into the first full shot. The exact track can't be identified from the audio. In CapCut, look for <b>tech</b>, <b>vlog beat</b> or <b>chill hip hop</b> tracks with a sparse intro.</p>
+      <h3 style="margin-top:20px">Mix levels</h3>
+      <div class="mix" id="mix"></div>
+      <p class="note" style="margin-top:10px">The voice stays at a steady loudness, around −12 dB average, with almost no pauses, so silences were trimmed. Music sits well under it.</p>
+    </div>
+    <div>
+      <h3>SFX cue sheet</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>#</th><th>Time</th><th>Sound</th><th>Synced to</th><th>Find it by</th></tr></thead>
+        <tbody id="sfx"></tbody>
+      </table></div>
+      <p style="margin-top:12px"><button class="cp" id="cpSfx">Copy SFX search list</button> <span class="note" id="cpMsg" role="status"></span></p>
+    </div>
+  </div>
+  <div class="spec scroll" style="margin-top:24px">
+    <img src="assets/sound-spectrogram.jpg" alt="Spectrogram of the stereo channel from 0 to 42 seconds, showing a rising sweep from 20 to 23 seconds and bright vertical bursts at 8, 26 and 38 seconds">
+  </div>
+  <p class="note" style="margin-top:8px">The stereo part of the mix (mostly music and SFX, voice mostly removed), 0–42 s. Look for the rising riser from 20 to 23 s, the impact columns at 8 s and 26 s, and the final riser and boom at 36–38 s.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+  <div>
+    <h2>Rebuild it in CapCut</h2>
+    <ol class="steps">
+      <li>Shoot vertical in 4K, or at least 1080p, at 2–3 spots in soft daylight. Use a clip-on or handheld mic. Frame yourself with your eyes about 40% down the screen.</li>
+      <li>Make a 9:16 project and put the footage on the main track at full screen. Don't add frames, borders or a background card.</li>
+      <li>Cut every pause so the voice never stops. On every other cut, zoom to 115–130%, then back to 100%, so the framing changes every 3–5 s.</li>
+      <li>Auto-caption, then split into 3–6 word chunks on two lines. Colour the key word lime #D2EA5E, add a soft shadow, and give each chunk a fade-up animation. Keep captions above the bottom 22% and left of the app buttons.</li>
+      <li>Add a dark gradient overlay (black, about 50% at the bottom, fading out by the middle) so white captions stay readable.</li>
+      <li>For each point, add one sticker or graphic in the top third with a pop/bounce-in animation. Put a pop, ding or whoosh exactly on its first frame.</li>
+      <li>For big beats, cut to a full-screen graphic on charcoal (#0C0C0E to #2D3034) for 1–2 s while your voice keeps playing.</li>
+      <li>Music under the voice at about 10–20% volume. Start it with the first whoosh, and line up a bass drop or beat change with the middle of your list.</li>
+      <li>Before the reveal, run a 2–3 s riser into a pop. On the reveal, use a whoosh plus impact. End with a riser and boom into black.</li>
+      <li>Export 1080 × 1920 or 4K at your footage's frame rate, with the bitrate set high.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Rules that make it feel like this video</h2>
+    <ol class="steps">
+      <li>Something new on screen every 1.5–3 s: a graphic, a zoom or a cut.</li>
+      <li>Every graphic lands on a sound. No silent pop-ins.</li>
+      <li>One accent colour. Lime means “this matters” or “success”.</li>
+      <li>Open on a physical pattern interrupt in the first second (the knocks), before any words.</li>
+      <li>Hold the payoff until about 65% of the way through. Tease it with a question and a riser first.</li>
+      <li>Prove the claim on screen (before/after, the tool working) right after the reveal.</li>
+      <li>Close with a lime “+ Follow” pill and a reason to follow.</li>
+    </ol>
+    <p class="note" style="margin-top:20px">How this was measured: frames read every 0.1 s to find cuts and pop-ins, colours sampled from frames, and the audio split into bands and stereo channels to find the beat, bass entry and SFX. Times are accurate to about ±0.2 s. SFX marked “likely” are inferred from the analysis, not confirmed by ear.</p>
+  </div>
+</div>
+</section>
+
+<section class="band alt pk" id="pack">
+<div class="wrap">
+  <div class="packhead">
+    <div>
+      <h2>Asset pack: frames, stickers, cutaways, SFX and music</h2>
+      <p class="lede">16 images, 10 sound effects and 2 music beds, made with Higgsfield for this style. Take one file or the whole set. Each image has its prompt, so you can make your own versions.</p>
+    </div>
+    <div>
+      <a class="cp dl big" href="assets/pack/zip/talking-head-asset-pack.zip" download="talking-head-asset-pack.zip" data-name="talking-head-asset-pack.zip" target="_blank" rel="noopener"><span class="l">Download all</span><small>ZIP · 12.5 MB</small></a>
+      <p class="note" id="dlMsg" role="status" style="margin-top:6px"></p>
+    </div>
+  </div>
+
+  <h3>9:16 frames</h3>
+  <p>Stand-in presenters for planning layouts and thumbnails, plus full-screen cutaway grounds.</p>
+  <div class="grid" id="pkFrames"></div>
+
+  <h3>3D stickers</h3>
+  <p>Transparent PNGs. Put one in the top third, above the head, and pop it in on a sound.</p>
+  <div class="grid sq stk" id="pkStickers"></div>
+
+  <h3>Cutaway illustrations</h3>
+  <p>Flat scenes on a dark spotlight, for the slower style. Hold each one full screen for 1–2 s.</p>
+  <div class="grid sq" id="pkIllus"></div>
+
+  <h3>Sound effects</h3>
+  <p>Play them here or take them one by one as MP3. In the ZIP they come levelled to the same peak (−1 dBFS), so you only turn them down.</p>
+  <div class="snds" id="pkSfx"></div>
+
+  <h3>Music</h3>
+  <p>60-second instrumental beds. Keep them at 10–20% volume under the voice.</p>
+  <div class="snds" id="pkMusic"></div>
+
+  <p class="note" style="margin-top:28px">The presenters are AI-generated people, not real people. Use them to plan, then put your own footage in. All files were made with Higgsfield. Check Higgsfield's terms before using them in paid or commercial work.</p>
+</div>
+</section>
+
+<script>
+{
+const D = 42;
+const pct = t => (t / D * 100).toFixed(2) + '%';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const phases = [[0,1.9,'Hook','#d2ea5e'],[1.9,3.6,'Claim','#bcd3e8'],[3.6,21,'Points + proof','#9fb4c7'],[21,23.6,'Tease','#e7c8a0'],[23.6,27,'Reveal','#da8162'],[27,33,'Proof','#bcd3e8'],[33,37.5,'CTA','#d2ea5e'],[37.5,39.5,'Out','#6b7280'],[39.5,42,'TikTok card','#3a3f46']];
+const shots = [[0,1.2,'Fist close-up'],[1.2,9.6,'A seated, plaza'],[9.6,16.7,'B seated, closer'],[16.7,20.9,'C standing, towers'],[20.9,26.9,'D seated, towers'],[26.9,29.7,'E pillar'],[29.7,36,'F pillar, street'],[36,37.8,'G close']];
+const cards = [
+ [2.5,'Salary card pops in above the head: “Monthly 0 Ks”','Overlay'],
+ [4.6,'Counter rolls up to “100,000 Ks” with a lime bar','Overlay animates'],
+ [6.2,'Punch-in zoom','Zoom'],
+ [8.1,'Big “02:” clock, calendar grid and lime “On it ✓” pill','Cutaway'],
+ [9.7,'New angle; earbuds-case card floats above the head','Cut + overlay'],
+ [11.8,'Phone screens fan out in 3D above the head','Overlay'],
+ [14.0,'Lime 3D sphere, ring and “Motion Graphics” pill typing on','Cutaway'],
+ [15.8,'Row of three small cards: photo, lime blob, earbuds','Overlay'],
+ [16.7,'New location','Cut'],
+ [17.8,'Notification pill “1-min video · Ready to edit”','Overlay'],
+ [19.7,'“29 minutes” progress ring and “Editing 94%” bar','Overlay'],
+ [21.5,'Tag pills “Never sleeps / 100,000 Ks / Any style” and a “WHO?” ID badge','Overlay'],
+ [23.6,'Big lime “Yes ✓” pill','Overlay'],
+ [26.0,'Claude mark in orange on black','Cutaway'],
+ [27.0,'Before/after split and an edit timeline with lime clips','Cutaway'],
+ [29.8,'Terminal types “Edit my CapCut project”; checklist ticks','Cutaway'],
+ [33.0,'Lime “+ Follow” pill','Overlay'],
+ [37.5,'Fade to black','Transition']];
+const sfx = [
+ [0.07,'Three knocks','Fist hitting toward the lens (0.07, 0.37, 0.65 s)','knock','clear'],
+ [1.0,'Whoosh with shimmer; music starts','Close-up whooshes into the first full shot','whoosh, sparkle','clear'],
+ [5.0,'Bright ding','Salary lands on 100,000 Ks','ding, cash','likely'],
+ [8.1,'Whoosh with soft low thud','Clock and calendar cutaway','swoosh impact','clear'],
+ [9.6,'Short whoosh','Cut to the new angle','swipe','likely'],
+ [11.4,'Pop','Phone cards appear','pop, bubble','likely'],
+ [14.8,'Tonal ding','Sphere graphic','UI ding','likely'],
+ [16.0,'Small blips','Three cards pop in','click, tick','likely'],
+ [20.5,'3-second riser into a pop','Builds to “Yes ✓” at 23.6 s','riser','clear'],
+ [25.9,'Whoosh plus impact','Claude logo reveal','impact, boom whoosh','clear'],
+ [29.7,'Whoosh','Terminal cutaway','whoosh','likely'],
+ [33.0,'Pop','“+ Follow” pill','pop','likely'],
+ [36.5,'Riser into a big boom at 38.0 s (loudest moment)','Cut to black','riser, cinematic boom','clear']];
+const capT = [1.9,3.6,6.1,7.9,9.6,11.0,13.1,14.8,15.7,16.6,17.8,18.9,19.7,20.9,21.6,22.9,23.6,24.3,25.9,26.9,28.0,29.7,30.5,32.3,33.7,34.5,35.1,36.7];
+const music = [[1.0,12.25,.32,'#6d8a3a'],[12.25,14.0,.78,'#a9c24c'],[14.0,14.75,.5,'#7f9a40'],[14.75,19.0,.82,'#a9c24c'],[19.0,20.0,.55,'#7f9a40'],[20.0,24.25,.85,'#a9c24c'],[24.25,25.0,.5,'#7f9a40'],[25.0,29.5,.85,'#a9c24c'],[29.5,30.25,.52,'#7f9a40'],[30.25,34.5,.86,'#a9c24c'],[34.5,36.5,.5,'#7f9a40'],[36.5,38.0,.7,'#c8de6a'],[38.0,38.5,1,'#d2ea5e'],[38.5,39.4,.3,'#6d8a3a']];
+
+const row = (name, inner, h) => `<div class="row"><b>${name}</b><div class="track"${h ? ` style="height:${h}px"` : ''}>${inner}</div></div>`;
+const segs = (arr, dark) => arr.map(([a,b,l,c]) => `<div class="seg" title="${esc(l)}" style="left:${pct(a)};width:calc(${pct(b-a)} - 2px);background:${c || (dark ? '#3a4048' : '#cfd6dc')};${dark ? 'color:#e6e8ea;' : ''}">${esc(l)}</div>`).join('');
+let html = row('Story', segs(phases));
+html += row('Shots', segs(shots, true));
+html += row('Graphics', cards.map(([t,l],i) => `<span class="mk c" title="${esc(t.toFixed(1) + ' s · ' + l)}" style="left:${pct(t)}">${i+1}</span>`).join(''));
+html += row('Captions', capT.map(t => `<span class="tick" title="${t.toFixed(1)} s" style="left:${pct(t)}"></span>`).join(''), 36);
+html += row('Music', music.map(([a,b,h,c]) => `<div class="mus" title="${a}–${b} s" style="left:${pct(a)};width:${pct(b-a)};height:${Math.round(h*44)}px;background:${c}"></div>`).join(''), 56);
+html += row('SFX', sfx.map(([t,l,,,k],i) => `<span class="mk s ${k === 'likely' ? 'soft' : ''}" title="${esc(t.toFixed(1) + ' s · ' + l)}" style="left:${pct(t)}">${i+1}</span>`).join(''));
+html += `<div class="axis">${[0,5,10,15,20,25,30,35,40].map(s => `<span style="left:${pct(s)}">${s}s</span>`).join('')}</div>`;
+document.getElementById('tl').innerHTML = html;
+
+const beats = [
+ ['0–1.9 s','Pattern interrupt','(no words)','Extreme close-up: a fist knocks on the lens 3 times, then a whoosh into the first full shot','Knocks, then whoosh and music in'],
+ ['1.9–3.6 s','The claim','“I’ve hired a video editor.”','Full-frame talking head; “Video Editor” in lime','Soft beat, no bass'],
+ ['3.6–8 s','Point: pay','“I pay them 100,000 kyat a month.”','Salary card above the head, counter rolls up','Ding when the number lands'],
+ ['8–9.6 s','Point: always on','“No days off.”','Cutaway: clock, calendar, “On it ✓”','Whoosh and thud'],
+ ['9.6–16.6 s','Point: range','“And they can edit any style of video, motion graphics, whatever you throw at them.”','Floating phones, sphere cutaway, three-card row','Bass comes in at 12.3 s; pops and dings'],
+ ['16.6–21 s','Point: speed','“A 1-minute video, the fastest they’ve done it is…”','“Ready to edit” pill, then the 29-minute ring','Beat continues'],
+ ['21–23.6 s','The tease','“Curious who my editor is?” / “That’s right.”','Tag pills and the “WHO?” badge, then “Yes ✓”','3 s riser into a pop'],
+ ['23.6–27 s','The reveal','“It’s Claude AI.”','Cutaway: Claude mark alone on black','Whoosh plus impact'],
+ ['27–33 s','The proof','“Claude AI did this edit. Here’s how you edit a video like this with Claude…”','Before/after with timeline, then terminal: “Edit my CapCut project”','Whoosh into the terminal'],
+ ['33–37.5 s','The CTA','“If you’re interested, follow… as usual.”','Lime “+ Follow” pill','Pop'],
+ ['37.5–39.5 s','Out','(no words)','Fade to black','Riser and big boom']];
+const labels = ['Time','Beat','What\'s said','On screen','Sound'];
+document.getElementById('beats').innerHTML = beats.map(r => '<tr>' + r.map((c,i) => `<td data-l="${labels[i]}"${i === 0 ? ' class="t"' : ''}>${esc(c)}</td>`).join('') + '</tr>').join('');
+
+document.getElementById('cards').innerHTML = cards.map(([t,l,k],i) => `<tr><td data-l="#" class="n">${i+1}</td><td data-l="Time" class="t">${t.toFixed(1)} s</td><td data-l="What appears">${esc(l)}</td><td data-l="Type" class="n">${esc(k)}</td></tr>`).join('');
+
+document.getElementById('sfx').innerHTML = sfx.map(([t,l,s,q,k],i) => `<tr><td data-l="#" class="n">${i+1}</td><td data-l="Time" class="t">${t.toFixed(1)} s</td><td data-l="Sound">${esc(l)} <span class="conf ${k}">${k}</span></td><td data-l="Synced to">${esc(s)}</td><td data-l="Find it by">${esc(q)}</td></tr>`).join('');
+
+const layout = [
+ ['Footage','Full screen, 0–1080 × 0–1920','No frame, border or background card'],
+ ['Your eyes','About 40% down, y ≈ 790','Leaves the top quarter for graphics'],
+ ['Graphics zone','x 60–930, y ≈ 140–460','Dark glass cards, lime figures, pop-in'],
+ ['Captions','2 lines, centred near y ≈ 1270–1420','56–64 px bold, white plus lime keyword, soft shadow'],
+ ['Caption shade','Bottom ~48% of the frame','Black gradient, 0% to about 50%'],
+ ['App buttons','Right ~120 px, y ≈ 850–1570','Keep text and graphics out'],
+ ['App text','Bottom ~350 px','Keep captions above it'],
+ ['Punch-ins','100% ↔ 115–130%','On every other cut'],
+ ['Cutaways','Full screen, 1–2 s','Charcoal gradient with one centred graphic']];
+document.getElementById('layout').innerHTML = layout.map(r => `<tr><td>${esc(r[0])}</td><td class="mono">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+
+const colours = [['#0C0C0E','Cutaway ground, dark'],['#2D3034','Cutaway ground, light'],['#1A1E1F','Cutaway ground, bottom'],['#47474A','Pill fill'],['#D2EA5E','Lime caption accent'],['#C2E957','Lime UI ticks'],['#DA8162','Claude orange'],['#FFFFFF','Caption white']];
+const sw = document.getElementById('sw');
+sw.innerHTML = colours.map(([h,n]) => `<button type="button" data-hex="${h}" aria-label="Copy ${h}"><span style="background:${h}"></span><div><b>${h}</b>${esc(n)}</div></button>`).join('');
+const copy = async (text, done) => { try { await navigator.clipboard.writeText(text); done(true); } catch (e) { done(false); } };
+sw.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const lab = b.querySelector('b'); const h = b.dataset.hex; copy(h, ok => { lab.textContent = ok ? 'Copied ' + h : h; setTimeout(() => { lab.textContent = h; }, 1400); }); });
+const msg = document.getElementById('cpMsg');
+document.getElementById('cpSfx').addEventListener('click', () => copy(sfx.map(([t,l,,q]) => `${t.toFixed(1)}s  ${l}  →  search: ${q}`).join('\n'), ok => { msg.textContent = ok ? 'Copied to clipboard' : 'Copy was blocked by the browser'; }));
+
+const mix = [['Voice',100,'−12 dB'],['SFX hits',70,'short peaks'],['Music, from 12 s',45,'~15 dB under'],['Music, intro',25,'~25 dB under'],['End boom',115,'−6.5 dB peak']];
+document.getElementById('mix').innerHTML = mix.map(([n,w,v]) => `<div><span>${esc(n)}</span><span><em style="width:${Math.min(w,100)}%;${w > 100 ? 'background:var(--orange)' : ''}"></em></span><span>${esc(v)}</span></div>`).join('');
+
+const ovs = [...document.querySelectorAll('[data-ov]')];
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let i = 0;
+  const cycle = setInterval(() => { ovs[i].classList.remove('on'); i = (i + 1) % ovs.length; ovs[i].classList.add('on'); }, 2400);
+}
+
+/* asset pack */
+const PK = 'assets/pack/';
+const kb = n => n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.round(n / 1e3) + ' KB';
+const frames = [
+ ['presenter-daylight-9x16.jpg','Presenter, daylight plaza','Fast style: white shirt, wireless mic, city plaza.',393575,"Vertical 9:16 photo for a short-form talking-head video. A friendly Southeast Asian man in his late 20s wearing a crisp white button-up shirt, holding a small black wireless microphone near his chest, talking straight to camera with a warm confident expression. Medium shot from the waist up, centred, his eyes about 40% down the frame, clear empty sky and trees above his head. Background: modern city plaza with green trees and glass office towers, softly out of focus. Soft overcast daylight, natural skin tones, sharp focus on the face, shot on a full-frame camera, 35mm lens, f/2. No text."],
+ ['presenter-studio-9x16.jpg','Presenter, lamp-lit studio','Slow style: navy suit, warm lamps, seated at a desk.',558806,"Vertical 9:16 cinematic photo for a business talk video. A confident Southeast Asian businessman in his 40s in a navy blue suit and open-collar white shirt, seated at a dark wooden desk with a tablet, hands gesturing as he speaks to camera. Warm moody interior with beige walls and two glowing table lamps behind him, golden tungsten light, shallow depth of field, film-like colour grade. Eyes about 40% down the frame with space above his head. No text."],
+ ['bg-charcoal-9x16.jpg','Charcoal gradient','The default cutaway ground. Centre one sticker on it.',416068,"Vertical 9:16 abstract background plate for video graphics: smooth deep charcoal gradient, near-black #0C0C0E in the top left corner to slate grey #2D3034 in the top right, darker #1A1E1F at the bottom, with very faint soft diagonal bands of light running across it. Minimal, clean, premium, subtle film grain. No objects, no shapes, no text, no logos."],
+ ['bg-galaxy-9x16.jpg','Galaxy','Title cards with glowing white pill labels.',896056,"Vertical 9:16 deep space background plate for a video title card: dark starfield with a soft purple, magenta and blue nebula cloud drifting through the middle, elegant and subtle, plenty of dark calm space in the centre for a title. Cinematic, high detail stars. No planets, no text, no logos."],
+ ['bg-spotlight-9x16.jpg','Spotlight stage','Reveals: drop a sticker or logo into the light.',425980,"Vertical 9:16 empty dark stage background plate: one soft warm-white circular spotlight pool in the centre of a near-black backdrop, gentle falloff, faint haze in the light beam from above, calm and premium. Empty, no objects, no people, no text."]];
+const stickers = [
+ ['sticker-cash.png','Cash stack','Salary, prices, money talk.',1251585,"Isolated 3D render of a neat stack of generic paper banknotes held by a lime green #D2EA5E paper band, slightly tilted, glossy soft studio lighting, clean modern app-icon style. The notes have abstract patterns only, no readable text or numbers. Transparent background, object only, no shadow plane."],
+ ['sticker-calendar-clock.png','Calendar and clock','“Every day”, deadlines, no days off.',1259614,"Isolated 3D render of a desk calendar made of dark smoked glass with lime green #D2EA5E accents and a small round clock leaning in front of it, glossy soft studio lighting, clean modern app-icon style. No readable text or numbers. Transparent background, object only."],
+ ['sticker-lime-sphere.png','Lime sphere and ring','Tech, AI and motion-graphics beats.',986906,"Isolated 3D render of a glossy lime green #D2EA5E sphere with a thin bright white orbit ring tilted around it, soft studio lighting with a gentle highlight, clean modern motion-graphics style. Transparent background, object only, no text."],
+ ['sticker-stopwatch.png','Stopwatch','Speed: “done in 29 minutes”.',1175453,"Isolated 3D render of a modern stopwatch in dark charcoal metal with a glowing lime green #D2EA5E progress ring on its face, glossy soft studio lighting, clean app-icon style. No readable numbers or text. Transparent background, object only."],
+ ['sticker-check.png','Check badge','Yes, done, proof.',1074095,"Isolated 3D render of a rounded lime green #D2EA5E badge with a bold white check mark, soft glossy plastic material, soft studio lighting, clean app-icon style. Transparent background, object only, no text."],
+ ['sticker-question.png','Question mark','The tease: “Who?” “Why?”',948191,"Isolated 3D render of a bold glossy lime green #D2EA5E question mark, chunky rounded shape, soft studio lighting with a gentle highlight, clean app-icon style. Transparent background, object only."]];
+const illus = [
+ ['illus-leader-stage.jpg','Leader on stage','Authority, speaking, the press.',175922,"Flat vector illustration in a clean corporate editorial style: a businessman in a navy suit speaking confidently on a small stage with several microphones pointed toward him. Muted palette of navy, sky blue, warm orange and cream, soft simple shading. The scene sits inside a soft circular spotlight on a near-black background. No text, no logos."],
+ ['illus-vision-telescope.jpg','Vision','Goals, looking ahead, direction.',197675,"Flat vector illustration in a clean corporate editorial style: a businessman in a navy suit standing at a wooden ship's wheel looking far ahead through a brass telescope, soft clouds behind him. Muted palette of navy, sky blue, warm orange and cream, soft simple shading. The scene sits inside a soft circular spotlight on a near-black background. No text, no logos."],
+ ['illus-strategy-chess.jpg','Strategy','Decisions, the smart move.',155825,"Flat vector illustration in a clean corporate editorial style: a single white chess king piece standing on a chessboard in perspective, lit by a soft beam of light from above, other pieces faded in the shadows. Muted palette of charcoal, cream and warm orange, soft simple shading, near-black background. No text, no logos."],
+ ['illus-team-puzzle.jpg','Teamwork','Fit, hiring, working together.',214189,"Flat vector illustration in a clean corporate editorial style: four diverse colleagues in business casual clothes fitting large jigsaw puzzle pieces together to complete one shape. Muted palette of navy, sky blue, warm orange and cream, soft simple shading. The scene sits inside a soft circular spotlight on a near-black background. No text, no logos."],
+ ['illus-growth-stairs.jpg','Growth','Results, scaling up, progress.',182897,"Flat vector illustration in a clean corporate editorial style: a small team of business people climbing a staircase made of rising bar-chart columns toward a large upward arrow, helping each other up. Muted palette of navy, sky blue, warm orange and cream, soft simple shading. The scene sits inside a soft circular spotlight on a near-black background. No text, no logos."]];
+const sounds = [
+ ['knock-x3.mp3','Knock ×3','2.0 s · the hook, fist to the lens',42477],
+ ['whoosh.mp3','Whoosh','1.2 s · cuts and cutaways',31187],
+ ['swipe.mp3','Swipe','0.8 s · quick angle change',25401],
+ ['pop.mp3','Pop','0.6 s · a sticker or pill pops in',23628],
+ ['ding.mp3','Ding','1.5 s · a number or result lands',37551],
+ ['click.mp3','Click','0.5 s · checklist ticks, small UI',21176],
+ ['sparkle.mp3','Sparkle','1.5 s · a shiny reveal',35255],
+ ['riser-3s.mp3','Riser','3.0 s · build-up before a reveal',59078],
+ ['boom-impact.mp3','Boom impact','2.5 s · the reveal hit or last frame',49488],
+ ['typing.mp3','Typing','2.0 s · a terminal or chat on screen',50391]];
+const tracks = [
+ ['beat-tech-hiphop-95bpm-60s.mp3','Tech hip-hop beat','95 BPM · soft intro, bass drops in at ~16 s. For the fast style.',960514],
+ ['cinematic-piano-ambient-66bpm-60s.mp3','Cinematic piano bed','66 BPM · calm and warm, no big drop. For the slow style.',960514]];
+const groups = { fr: frames, st: stickers, il: illus };
+const dlLink = (href, name, label, size) => `<a class="cp dl" href="${href}" download="${name}" data-name="${name}" target="_blank" rel="noopener"><span class="l">${label}</span>${size ? `<small>${kb(size)}</small>` : ''}</a>`;
+const card = g => ([f,t,u,s], i) => {
+  const th = PK + 'thumbs/' + f;
+  return `<figure class="asset"><div class="thumb"><img src="${th}" alt="${esc(t)}" loading="lazy"></div><figcaption><b>${esc(t)}</b><span>${esc(u)}</span><div class="acts">${dlLink(PK + 'images/' + f, f, 'Download', s)}<button type="button" class="cp pr" data-p="${g}:${i}">Copy prompt</button></div></figcaption></figure>`;
+};
+const sndRow = dir => ([f,t,u,s]) => `<div class="snd"><button type="button" class="play" data-src="${PK + dir + '/' + f}" data-n="${esc(t)}" aria-label="Play ${esc(t)}">▶</button><div><b>${esc(t)}</b><span>${esc(u)}</span></div>${dlLink(PK + dir + '/' + f, f, 'Download', s)}</div>`;
+document.getElementById('pkFrames').innerHTML = frames.map(card('fr')).join('');
+document.getElementById('pkStickers').innerHTML = stickers.map(card('st')).join('');
+document.getElementById('pkIllus').innerHTML = illus.map(card('il')).join('');
+document.getElementById('pkSfx').innerHTML = sounds.map(sndRow('sfx')).join('');
+document.getElementById('pkMusic').innerHTML = tracks.map(sndRow('music')).join('');
+
+const au = new Audio();
+let cur = null;
+const stopAu = () => { au.pause(); if (cur) { cur.classList.remove('on'); cur.textContent = '▶'; cur.setAttribute('aria-label', 'Play ' + cur.dataset.n); } cur = null; };
+au.addEventListener('ended', stopAu);
+document.getElementById('pack').addEventListener('click', e => {
+  const b = e.target.closest('.play');
+  if (b) {
+    if (cur === b) { stopAu(); return; }
+    stopAu(); cur = b; b.classList.add('on'); b.textContent = '■'; b.setAttribute('aria-label', 'Stop ' + b.dataset.n);
+    au.src = b.dataset.src; au.play().catch(stopAu);
+    return;
+  }
+  const p = e.target.closest('.pr');
+  if (p) {
+    const [g, i] = p.dataset.p.split(':');
+    copy(groups[g][+i][4], ok => { p.textContent = ok ? 'Copied' : 'Copy blocked'; setTimeout(() => { p.textContent = 'Copy prompt'; }, 1400); });
+  }
+});
+
+/* downloads: save through the viewer's confirmation when available, otherwise the plain link opens the file */
+let dl = null;
+const dlMsg = document.getElementById('dlMsg');
+const cl = window.claude;
+if (cl && typeof cl.use === 'function') cl.use('downloads').then(n => { dl = n; }, () => {});
+const gone = ['unavailable','host_unavailable','not_granted','capability_disabled','capability_removed'];
+document.addEventListener('click', async e => {
+  const a = e.target.closest('a.dl');
+  if (!a || !dl) return;
+  e.preventDefault();
+  if (a.dataset.busy) return;
+  a.dataset.busy = '1';
+  const lab = a.querySelector('.l'), old = lab.textContent;
+  lab.textContent = 'Preparing…';
+  let text = old;
+  try {
+    const r = await fetch(a.getAttribute('href'));
+    if (!r.ok) throw { code: 'fetch' };
+    const blob = await r.blob();
+    lab.textContent = 'Confirm to save…';
+    await dl.save({ filename: a.dataset.name, data: blob });
+    text = 'Saved ✓';
+  } catch (err) {
+    const c = err && err.code;
+    if (c === 'declined') text = 'Cancelled';
+    else if (c === 'rate_limited') text = 'Wait a moment';
+    else {
+      text = 'Couldn’t save';
+      if (c === 'host_unavailable') dlMsg.textContent = 'This app can’t save files. Open the page in a browser or on a computer to download.';
+      if (gone.includes(c)) dl = null;
+    }
+  }
+  lab.textContent = text;
+  setTimeout(() => { lab.textContent = old; delete a.dataset.busy; }, 2200);
+});
+}
+</script>
+</body>
+</html>
