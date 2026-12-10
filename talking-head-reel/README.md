@@ -4,7 +4,7 @@ A fast 9:16 talking-head style: full-frame edited footage, lime keyword captions
 
 <img src="assets/pack/thumbs/presenter-daylight-9x16.jpg" width="220" alt="Stand-in presenter"> <img src="assets/pack/thumbs/sticker-cash.png" width="140" alt="Cash sticker"> <img src="assets/pack/thumbs/sticker-check.png" width="140" alt="Check sticker"> <img src="assets/pack/thumbs/illus-strategy-chess.jpg" width="180" alt="Strategy illustration">
 
-- **Style guide:** open [`index.html`](index.html) in a browser. It has the edit timeline, beats, layout zones, colours, motion graphics and the SFX cue sheet.
+- **Style guide:** https://thecrasho.github.io/video-templates/talking-head-reel/ (the same page as [`index.html`](index.html)). It has the edit timeline, beats, layout zones, colours, motion graphics, the SFX cue sheet, and a play and download button for every asset.
 - **Everything in one file:** [`assets/pack/zip/talking-head-asset-pack.zip`](assets/pack/zip/talking-head-asset-pack.zip) (12.5 MB).
 - **Prompts** to make your own versions of any image: [`prompts.md`](prompts.md).
 
